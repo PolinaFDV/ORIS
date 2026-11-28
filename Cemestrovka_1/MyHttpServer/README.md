@@ -1,13 +1,47 @@
 # Wiki по настольной игре «Взрывные котята»
 
-Представляет собой веб-сервер, написанный на C# с использованием `HttpListener`.
+Веб-сервер на C# (`HttpListener`) с собственной ORM и шаблонизатором.
+Каталог карт, страницы карт, FAQ, обратная связь и админ-панель с CRUD.
 
 ## Технологии
-- **Backend:** C# (.NET 10), HttpListener.
-- **База данных:** PostgreSQL.
-- **ORM:** Собственная реализация (`MiniHttpServer.ORM`).
-- **Шаблонизатор:** Собственная реализация (`MiniHttpServer.HtmlTemplating`).
-- **Frontend:** HTML, CSS, чистый JS (без фреймворков). WYSIWYG-редактор — Quill (CDN).
+- **Backend:** C# (.NET 10), `HttpListener`.
+- **База данных:** PostgreSQL 15.
+- **ORM:** собственная реализация (`MiniHttpServer.ORM`).
+- **Шаблонизатор:** собственная реализация (`MiniHttpServer.HtmlTemplating`).
+- **Frontend:** HTML, CSS, чистый JS. WYSIWYG-редактор — Quill (CDN).
+- **Контейнеризация:** Docker / Docker Compose.
+
+
+## Запуск через Docker
+1. Убедитесь, что Docker Desktop запущен.
+2. В корне проекта (где лежит `compose.yaml`) выполните в командной строке:
+   docker compose up --build
+3. Дождитесь, пока оба контейнера (db и app) запустятся. PostgreSQL при первом старте автоматически выполнит MyHttpServer/database.sql — таблицы создадутся.
+4. Откройте: http://127.0.0.1:8888/home/index
+
+
+## Запуск вручную (Rider / Visual Studio / dotnet run)
+1. Подготовка базы данных
+Установите PostgreSQL и создайте базу exploding_kittens:
+Выполните скрипт MyHttpServer/database.sql в pgAdmin (или через psql):
+psql -U postgres -d exploding_kittens -f MyHttpServer/database.sql
+2. Настройка settings.json
+Откройте MyHttpServer/settings.json и укажите актуальную строку подключения
+3. Запуск (Rider / Visual Studio):
+Откройте решение, выберите проект MyHttpServer как стартовый, нажмите Run.
+Через CLI:
+cd MyHttpServer
+dotnet run
+4. Проверка
+Откройте http://127.0.0.1:8888/home/index. Должен открыться каталог карт.
+
+Доступ в административную панель
+URL: http://127.0.0.1:8888/auth/login
+
+### Доступ в административную панель
+Логин: admin
+Пароль: 1234
+
 
 ## Функционал
 - Каталог карт (динамическая загрузка из БД).
@@ -15,21 +49,3 @@
 - Форма обратной связи (AJAX, валидация с регулярными выражениями, ограничение символов).
 - Административная панель (авторизация, CRUD для карточек, загрузка изображений).
 - Поиск по картам (JS).
-
-## Запуск проекта вручную
-1. Установите PostgreSQL и создайте базу `exploding_kittens`.
-2. Выполните SQL-скрипт из файла `database.sql` в pgAdmin.
-3. Откройте файл `settings.json` и укажите актуальную строку подключения.
-4. Запустите проект в Visual Studio / Rider или через `dotnet run` в папке `MyHttpServer`.
-5. Перейдите по адресу: `http://127.0.0.1:8888/home/index`.
-
-## Запуск проекта через Docker
-1. В корне проекта (где лежит `docker-compose.yml`) выполните команду:
-   ```bash
-   docker-compose up --build
-2. Приложение будет доступно по адресу: http://127.0.0.1:8888/home/index.
-3. База данных автоматически инициализируется скриптом database.sql.
-
-### Доступ в административную панель
-Логин: admin
-Пароль: 1234

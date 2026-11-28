@@ -1,0 +1,247 @@
+﻿
+/* Основная область страницы */
+
+.card-page {
+    min-height: 100vh;
+    padding: 25px 6% 50px;
+    background:
+            radial-gradient(
+                    circle at 50% 20%,
+                    #35150e 0,
+                    #17100f 45%,
+                    #101112 100%
+            );
+}
+
+
+/* Навигация */
+
+.card-page .breadcrumbs {
+    margin-bottom: 22px;
+    color: #a9a9a9;
+    font-size: 13px;
+}
+
+.card-page .breadcrumbs a {
+    color: #c5c5c5;
+    transition: color 0.2s;
+}
+
+.card-page .breadcrumbs a:hover {
+    color: #ff9d00;
+}
+
+.card-page .breadcrumbs span:last-child {
+    color: white;
+}
+
+
+/* Главный блок карточки */
+
+.card-page .card-detail {
+    min-height: 560px;
+    padding: 45px;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 55px;
+
+    background: 
+            radial-gradient(
+                    circle at 25% 50%,
+                    #752b12 0,
+                    #35140f 40%,
+                    #160d0d 100%
+            ); 
+
+    border: 1px solid #48251b;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+
+/* Изображение карты */
+
+.card-page .card-detail-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-page .card-detail-image img {
+    width: 100%;
+    max-width: 380px;
+    max-height: 490px;
+    object-fit: contain;
+
+    border: 7px solid #292c34;
+    border-radius: 25px;
+
+    box-shadow:
+            0 0 0 2px #11151d,
+            0 15px 30px rgba(0, 0, 0, 0.5),
+            0 0 25px rgba(255, 110, 20, 0.3);
+
+    transform: rotate(-4deg);
+    transition: transform 0.3s;
+}
+
+.card-page .card-detail-image img:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+
+/* Текст справа */
+
+.card-page .card-detail-content {
+    min-width: 0;
+}
+
+.card-page .card-detail-content .eyebrow {
+    margin-bottom: 14px;
+    color: #ffae46;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.card-page .card-detail-content h1 {
+    margin: 0 0 18px;
+    color: white;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.1;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+
+/* Тип карты */
+
+.card-page .card-type {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 8px 18px;
+
+    background: linear-gradient(90deg, #a92329, #6e101d);
+    border-radius: 25px;
+
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.card-page .card-expansion {
+    margin-top: 15px;
+}
+
+
+/* Краткое описание */
+
+.card-page .card-short-description {
+    max-width: 600px;
+    margin: 20px 0 25px;
+    color: #e0d4d0;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* Эффект карты */
+
+.card-page .card-effect {
+    max-width: 600px;
+    min-height: 135px;
+    padding: 23px;
+
+    background: linear-gradient(
+            135deg,
+            #9e1825,
+            #4c0814
+    );
+
+    border: 4px solid #ffad52;
+    border-radius: 13px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.card-page .effect-title {
+    display: block;
+    margin-bottom: 12px;
+
+    color: #ffd28b;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.card-page .card-effect div {
+    color: white;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+
+/* Кнопка возврата */
+
+.card-page .back-to-catalog {
+    margin-top: 25px;
+    text-align: center;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 850px) {
+
+    .card-page .card-detail {
+        min-height: auto;
+        padding: 30px;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .card-page .card-detail-image img {
+        max-height: 390px;
+    }
+
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+
+    .card-page {
+        padding: 20px 4% 35px;
+    }
+
+    .card-page .card-detail {
+        padding: 22px;
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .card-page .card-detail-image img {
+        max-width: 260px;
+        max-height: 350px;
+    }
+
+    .card-page .card-detail-content h1 {
+        font-size: 34px;
+    }
+
+    .card-page .card-short-description {
+        font-size: 14px;
+    }
+
+    .card-page .card-effect {
+        padding: 17px;
+    }
+
+    .card-page .card-information {
+        padding: 20px;
+    }
+
+}

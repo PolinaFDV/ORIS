@@ -75,6 +75,10 @@ h3 {
 }
 
 .logo-icon {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    display: block;
     font-size: 24px;
 }
 
@@ -947,9 +951,6 @@ main {
     justify-content: center;
     align-items: center;
     padding: 15px;
-    background-color: #111213;
-    border: 1px solid var(--border);
-    border-radius: 10px;
 }
 
 .card-detail-image img {
@@ -1174,9 +1175,7 @@ main {
 
 
 
-/* =====================================
-   АДМИН-ПАНЕЛЬ
-===================================== */
+/* АДМИН-ПАНЕЛЬ */
 
 
 .admin-page {
