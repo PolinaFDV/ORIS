@@ -114,7 +114,7 @@
             $foreach(var card in Cards)
             <a href="/home/card?id=${card.Id}" class="game-card">
                 <summary>
-                    <img src="/${card.ImageUrl}" alt="${card.Title}">
+                    <img src="${card.ImageUrl}" alt="${card.Title}">
                     <h3>${card.Title}</h3>
                     <span class="card-type ${card.Type}">${card.Type}</span>
                 </summary>

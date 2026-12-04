@@ -24,6 +24,14 @@ public class HomeController : BaseController
     public async Task<IHttpResult> Index()
     {
         var cards = await Orm.GetAllAsync<Card>("cards");
+
+        foreach (var card in cards)
+        {
+            card.ImageUrl = string.IsNullOrEmpty(card.ImageUrl)
+                ? "/images/cards/baze_image.png"
+                : "/" + card.ImageUrl;
+        }
+
         return Page("index.html", new { Cards = cards });
     }
 
@@ -34,8 +42,10 @@ public class HomeController : BaseController
         if (card == null) return Html("<h1>Карточка не найдена</h1>", 404);
 
         var expansion = await Orm.GetByIdAsync<Expansion>("expansions", card.ExpansionId);
-
-        return Page("card.html", new { Card = card, Expansion = expansion });
+        var imageUrl = string.IsNullOrEmpty(card.ImageUrl)
+            ? "/images/cards/baze_image.png"
+            : "/" + card.ImageUrl;
+        return Page("card.html", new { Card = card, Expansion = expansion, ImageUrl = imageUrl });
     }
 
     [Get("expansions")]
