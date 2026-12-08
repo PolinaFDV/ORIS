@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="BoomClientMAUI.MainPage"
+    BackgroundColor="#121212"
+    Title="Вход">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+            
+            <!-- Картинка на главный экран -->
+            <Image Source="main_bg.jpg" HeightRequest="250" Aspect="AspectFit" Margin="0,20,0,20"/>
+
+            <Label Text="Взрывные котята" FontSize="36" FontAttributes="Bold" TextColor="#FFD700" HorizontalOptions="Center" />
+            <Label Text="Введите данные для входа" FontSize="16" TextColor="#AAAAAA" HorizontalOptions="Center" Margin="0,0,0,20"/>
+
+            <Entry x:Name="NameEntry" Placeholder="Ваш ник" FontSize="16" TextColor="White" PlaceholderColor="#888888" Margin="0,10,0,0"/>
+            <Entry x:Name="MailEntry" Placeholder="Ваша почта" FontSize="16" TextColor="White" PlaceholderColor="#888888" Keyboard="Email"/>
+
+            <Button x:Name="ConnectButton" Text="ПОДКЛЮЧИТЬСЯ" FontSize="18" FontAttributes="Bold"
+                    BackgroundColor="#FF8C00" TextColor="White" HeightRequest="55" CornerRadius="25" 
+                    Margin="0,20,0,0" Clicked="OnConnectClicked" />
+
+            <ActivityIndicator x:Name="LoadingIndicator" IsRunning="False" IsVisible="False" Color="#FF8C00" />
+            <Label x:Name="StatusLabel" FontSize="14" TextColor="#FF4444" HorizontalOptions="Center" />
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

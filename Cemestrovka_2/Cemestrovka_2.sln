@@ -4,6 +4,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BoomServer", "BoomServer\Bo
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BoomClient", "BoomClient\BoomClient.csproj", "{403701F8-7921-49FD-AFEA-AB25EB00A129}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BoomClientMAUI", "BoomClientMAUI\BoomClientMAUI.csproj", "{F2535CD5-6108-48EA-ADAD-DA0F0E338EF0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{403701F8-7921-49FD-AFEA-AB25EB00A129}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{403701F8-7921-49FD-AFEA-AB25EB00A129}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{403701F8-7921-49FD-AFEA-AB25EB00A129}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F2535CD5-6108-48EA-ADAD-DA0F0E338EF0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F2535CD5-6108-48EA-ADAD-DA0F0E338EF0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F2535CD5-6108-48EA-ADAD-DA0F0E338EF0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F2535CD5-6108-48EA-ADAD-DA0F0E338EF0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

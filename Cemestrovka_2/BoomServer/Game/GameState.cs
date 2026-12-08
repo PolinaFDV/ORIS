@@ -202,9 +202,7 @@ public sealed class GameState
                 {
                     player.Hand.Remove(defuse);
                     _discard.Add(defuse);// Bomb уходит в нижнюю половину колоды, чтобы не выпасть сразу снова.
-                    int minIndex = _deck.Count / 2;
-                    int maxIndex = _deck.Count;
-                    _deck.Insert(_random.Next(minIndex, maxIndex), card);
+                    _deck.Insert(_random.Next(0, _deck.Count), card);
                     logMessage += ". Сработал Defuse, бомба вернулась в колоду";
                     MoveToNextAlivePlayer();
                     return true;
