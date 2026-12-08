@@ -3,27 +3,72 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="BoomClientMAUI.MainPage"
-    BackgroundColor="#121212"
-    Title="Вход">
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="#121212">
 
     <ScrollView>
-        <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+        <VerticalStackLayout Spacing="0">
             
-            <!-- Картинка на главный экран -->
-            <Image Source="main_bg.jpg" HeightRequest="250" Aspect="AspectFit" Margin="0,20,0,20"/>
+            <!-- Верхний блок с картинкой без закруглений -->
+            <Border StrokeShape="Rectangle" 
+                    StrokeThickness="0" 
+                    HeightRequest="380" 
+                    BackgroundColor="#121212"
+                    HorizontalOptions="Fill">
+                <Image Source="main_bg.jpg" Aspect="AspectFill" />
+            </Border>
 
-            <Label Text="Взрывные котята" FontSize="36" FontAttributes="Bold" TextColor="#FFD700" HorizontalOptions="Center" />
-            <Label Text="Введите данные для входа" FontSize="16" TextColor="#AAAAAA" HorizontalOptions="Center" Margin="0,0,0,20"/>
+            <!-- Нижний блок с формой (цвет фона такой же) -->
+            <VerticalStackLayout Padding="40, 30, 40, 40" Spacing="15" BackgroundColor="#121212">
+                
+                <Label Text="Взрывные котята" 
+                       FontSize="34" 
+                       FontAttributes="Bold" 
+                       TextColor="#FFD700" 
+                       HorizontalOptions="Center" 
+                       Margin="0,0,0,5"/>
+                       
+                <Label Text="Введите данные для входа" 
+                       FontSize="15" 
+                       TextColor="#888888" 
+                       HorizontalOptions="Center" 
+                       Margin="0,0,0,20"/>
 
-            <Entry x:Name="NameEntry" Placeholder="Ваш ник" FontSize="16" TextColor="White" PlaceholderColor="#888888" Margin="0,10,0,0"/>
-            <Entry x:Name="MailEntry" Placeholder="Ваша почта" FontSize="16" TextColor="White" PlaceholderColor="#888888" Keyboard="Email"/>
+                <!-- Поля ввода -->
+                <Border Stroke="#333333" StrokeThickness="1" StrokeShape="RoundRectangle 10" BackgroundColor="#1E1E1E" Padding="5,0">
+                    <Entry x:Name="NameEntry" 
+                           Placeholder="Ваш ник" 
+                           FontSize="16" 
+                           TextColor="White" 
+                           PlaceholderColor="#777777"
+                           BackgroundColor="Transparent" />
+                </Border>
 
-            <Button x:Name="ConnectButton" Text="ПОДКЛЮЧИТЬСЯ" FontSize="18" FontAttributes="Bold"
-                    BackgroundColor="#FF8C00" TextColor="White" HeightRequest="55" CornerRadius="25" 
-                    Margin="0,20,0,0" Clicked="OnConnectClicked" />
+                <Border Stroke="#333333" StrokeThickness="1" StrokeShape="RoundRectangle 10" BackgroundColor="#1E1E1E" Padding="5,0">
+                    <Entry x:Name="MailEntry" 
+                           Placeholder="Ваша почта" 
+                           FontSize="16" 
+                           TextColor="White" 
+                           PlaceholderColor="#777777" 
+                           Keyboard="Email"
+                           BackgroundColor="Transparent" />
+                </Border>
 
-            <ActivityIndicator x:Name="LoadingIndicator" IsRunning="False" IsVisible="False" Color="#FF8C00" />
-            <Label x:Name="StatusLabel" FontSize="14" TextColor="#FF4444" HorizontalOptions="Center" />
+                <Button x:Name="ConnectButton" 
+                        Text="ПОДКЛЮЧИТЬСЯ" 
+                        FontSize="18" 
+                        FontAttributes="Bold"
+                        BackgroundColor="#E67E22" 
+                        TextColor="White" 
+                        HeightRequest="55" 
+                        CornerRadius="12" 
+                        Margin="0,15,0,0" 
+                        Clicked="OnConnectClicked" />
+
+                <ActivityIndicator x:Name="LoadingIndicator" IsRunning="False" IsVisible="False" Color="#E67E22" />
+                <Label x:Name="StatusLabel" FontSize="14" TextColor="#FF4444" HorizontalOptions="Center" />
+                
+            </VerticalStackLayout>
             
         </VerticalStackLayout>
     </ScrollView>

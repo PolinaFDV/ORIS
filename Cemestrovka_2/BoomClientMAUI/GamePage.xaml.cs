@@ -20,7 +20,6 @@ public partial class GamePage : ContentPage
         _name = name;
         _mail = mail;
 
-        // Выводим имя игрока красиво в заголовке
         PlayerNameLabel.Text = $"Игрок: {name}";
 
         PlayersCollection.ItemsSource = Players;
@@ -57,8 +56,9 @@ public partial class GamePage : ContentPage
         bool finished = msg.Get("finished") == "True";
         bool myTurn = !finished && current == _client.MyName;
 
-        TurnLabel.Text = finished ? "Игра окончена" : (myTurn ? "★ ВАШ ХОД ★" : $"Сейчас ход: {current}");
-        TurnLabel.TextColor = myTurn ? Colors.Green : Colors.Gray;
+        // Убрали звездочки и поменяли цвет на желтый
+        TurnLabel.Text = finished ? "Игра окончена" : (myTurn ? "♦︎ ВАШ ХОД ♦︎" : $"Сейчас ход: {current}");
+        TurnLabel.TextColor = myTurn ? Color.FromArgb("#FFD700") : Color.FromArgb("#AAAAAA");
 
         Players.Clear();
         bool iAmEliminated = false;
@@ -76,7 +76,8 @@ public partial class GamePage : ContentPage
                 
                 if (pName == _client.MyName && elim) iAmEliminated = true;
 
-                string prefix = elim ? "✖ " : (pName == current ? "▶ " : "   ");
+                // Крестик теперь просто серый текст (можно поменять на "X " или "[-]")
+                string prefix = elim ? "☠ " : (pName == current ? "▶ " : "   ");
                 string suffix = pName == _client.MyName ? " (вы)" : "";
                 Players.Add($"{prefix} {pName}{suffix} — карт: {cards}");
             }
@@ -97,7 +98,20 @@ public partial class GamePage : ContentPage
             {
                 var bits = part.Split(':');
                 if (bits.Length < 2) continue;
-                Hand.Add(new CardItem { Id = int.Parse(bits[0]), Title = bits[1] });
+                int id = int.Parse(bits[0]);
+                string title = bits[1];
+
+                // Выбираем картинку в зависимости от названия карты
+                string imageSource = title switch
+                {
+                    "Взрывной кот" => "cat_bomb.png",
+                    "Обезвреживание" => "cat_defuse.png",
+                    "Атака" => "cat_attack.png",
+                    "Пропуск" => "cat_next.png", // или другая картинка, если есть
+                    _ => "cat_base.png" // Картинка по умолчанию
+                };
+
+                Hand.Add(new CardItem { Id = id, Title = title, ImageSource = imageSource });
             }
         }
 
@@ -130,13 +144,14 @@ public partial class GamePage : ContentPage
 
     private void ShowWinner(string winner)
     {
-        WinBanner.Text = $"🏆 {winner} ПОБЕДИЛ! 🏆";
+        // Убрали кубки и сделали текст
+        WinBanner.Text = $"ПОБЕДА: {winner}";
         WinBanner.IsVisible = true;
         LoseBanner.IsVisible = false;
         DrawButton.IsVisible = false;
         
-        var animation = new Animation(v => WinBanner.Scale = v, 1, 1.15);
-        animation.Commit(WinBanner, "Pulse", 16, 500, Easing.Linear, (v, c) => WinBanner.Scale = 1, () => true);
+        var animation = new Animation(v => WinBanner.Scale = v, 1, 1.05);
+        animation.Commit(WinBanner, "Pulse", 16, 1000, Easing.Linear, (v, c) => WinBanner.Scale = 1, () => true);
     }
 }
 
@@ -144,4 +159,5 @@ public class CardItem
 {
     public int Id { get; set; }
     public string Title { get; set; } = "";
+    public string ImageSource { get; set; } = "";
 }
