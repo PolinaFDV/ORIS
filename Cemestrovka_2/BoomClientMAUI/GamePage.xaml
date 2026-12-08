@@ -5,7 +5,7 @@
     x:Class="BoomClientMAUI.GamePage"
     BackgroundColor="#121212">
 
-    <Grid RowDefinitions="Auto, *, Auto, 120" ColumnDefinitions="320, *" Padding="20" RowSpacing="15" ColumnSpacing="20">
+    <Grid RowDefinitions="Auto, *, Auto, 120" ColumnDefinitions="0.3*, 0.7*" Padding="20" RowSpacing="15" ColumnSpacing="20">
 
         <!-- Заголовок -->
         <VerticalStackLayout Grid.Row="0" Grid.ColumnSpan="2" Spacing="5">
@@ -46,7 +46,7 @@
                                 <Grid ColumnDefinitions="40, *">
                                     <!-- Здесь привязка к картинке из CardItem -->
                                     <Image Source="{Binding ImageSource}" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" />
-                                    <Label Grid.Column="1" Text="{Binding Title}" TextColor="White" FontAttributes="Bold" FontSize="16" VerticalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="{Binding Title}" TextColor="White" FontAttributes="Bold" FontSize="16" VerticalOptions="Center" Margin="10, 0, 0,0"/>
                                 </Grid>
                             </Border>
                         </DataTemplate>

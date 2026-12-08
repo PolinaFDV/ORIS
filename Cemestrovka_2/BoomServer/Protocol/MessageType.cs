@@ -14,9 +14,6 @@ public enum MessageType : byte
     /// <summary>Сервер → всем: список подключённых игроков.</summary>
     PlayerList = 2,
 
-    /// <summary>Клиент → сервер: текстовое сообщение (чат/лог).</summary>
-    Chat = 3,
-
     /// <summary>Сервер → клиенту: ошибка (например, "лобби заполнено").</summary>
     Error = 4,
 

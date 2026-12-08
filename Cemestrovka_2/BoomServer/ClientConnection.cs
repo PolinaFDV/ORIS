@@ -39,7 +39,7 @@ public sealed class ClientConnection
 
             PlayerName = firstMsg.Get("name");
             PlayerMail = firstMsg.Get("mail");
-            Console.WriteLine($"[Сервер] ← JOIN от {PlayerName} (mail: {PlayerMail})");
+            Console.WriteLine($"[Сервер] <- JOIN от {PlayerName} (mail: {PlayerMail})");
 
             await _server.OnPlayerJoinedAsync(this);
 
@@ -72,10 +72,6 @@ public sealed class ClientConnection
     {
         switch (msg.Type)
         {
-            case MessageType.Chat:
-                await _server.BroadcastChatAsync(PlayerName ?? "?", msg.Get("text"), except: this);
-                break;
-
             case MessageType.PlayCard:
                 if (int.TryParse(msg.Get("cardId"), out int cardId))
                     await _server.OnPlayCardAsync(this, cardId);
@@ -99,13 +95,6 @@ public sealed class ClientConnection
         var err = new GameMessage(MessageType.Error);
         err.Set("message", message);
         return SendAsync(err);
-    }
-
-    public Task SendChatAsync(string text)
-    {
-        var chat = new GameMessage(MessageType.Chat);
-        chat.Set("text", text);
-        return SendAsync(chat);
     }
 
     public void Close()

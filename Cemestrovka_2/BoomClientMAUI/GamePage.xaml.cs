@@ -37,6 +37,11 @@ public partial class GamePage : ContentPage
                 case MessageType.GameEvent:
                     EventLog.Text += $"• {msg.Get("text")}\n";
                     break;
+                case MessageType.PlayerList:
+                    var players = msg.Get("players");
+                    if (!string.IsNullOrWhiteSpace(players))
+                        EventLog.Text += $"👥 Игроки: {players}\n";
+                    break;
                 case MessageType.GameState:
                     ApplyGameState(msg);
                     break;

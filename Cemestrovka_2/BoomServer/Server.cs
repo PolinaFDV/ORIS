@@ -61,7 +61,7 @@ public sealed class Server
         {
             if (_game.TryStart())
             {
-                Console.WriteLine("[Сервер] ★ Игра началась!");
+                Console.WriteLine("[Сервер] !Игра началась!");
                 await BroadcastGameEventAsync("Игра началась! Раздача карт...");
                 await BroadcastGameStateAsync();
             }
@@ -116,19 +116,7 @@ public sealed class Server
             try { await client.SendAsync(msg); } catch { }
         }
     }
-
-    public async Task BroadcastChatAsync(string from, string text, ClientConnection? except)
-    {
-        List<ClientConnection> copy;
-        lock (_clientsLock) copy = _clients.ToList();
-
-        foreach (var client in copy)
-        {
-            if (ReferenceEquals(client, except)) continue;
-            try { await client.SendChatAsync($"{from}: {text}"); } catch { }
-        }
-    }
-
+    
     public async Task BroadcastGameEventAsync(string text)
     {
         Console.WriteLine($"[Сервер] → GAME_EVENT: {text}");

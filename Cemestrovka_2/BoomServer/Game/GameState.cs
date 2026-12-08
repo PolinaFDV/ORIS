@@ -301,24 +301,6 @@ public sealed class GameState
         while (_players[_currentPlayerIndex].IsEliminated);
     }
 
-    private bool HandleBomb(Player player, string inputMessage, out string output)
-    {
-        output = inputMessage;
-        var defuse = player.Hand.FirstOrDefault(c => c.Type == CardType.Defuse);
-        if (defuse is not null)
-        {
-            player.Hand.Remove(defuse);
-            _discard.Add(defuse);
-            output += ". Defuse спас";
-            return true;
-        }
-
-        player.IsEliminated = true;
-        output += $". {player.Name} выбывает!";
-        CheckWin(output);
-        return false;
-    }
-
     private void CheckWin(string log)
     {
         var alive = _players.Where(p => !p.IsEliminated).ToList();
