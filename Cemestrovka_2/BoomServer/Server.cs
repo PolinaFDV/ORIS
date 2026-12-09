@@ -106,7 +106,7 @@ public sealed class Server
         lock (_clientsLock) copy = _clients.ToList();
 
         string names = string.Join(", ", copy.Select(c => c.PlayerName ?? "?"));
-        Console.WriteLine($"[Сервер] → PLAYER_LIST ({copy.Count}): {names}");
+        Console.WriteLine($"[Сервер] -> PLAYER_LIST ({copy.Count}): {names}");
 
         foreach (var client in copy)
         {
@@ -119,7 +119,7 @@ public sealed class Server
     
     public async Task BroadcastGameEventAsync(string text)
     {
-        Console.WriteLine($"[Сервер] → GAME_EVENT: {text}");
+        Console.WriteLine($"[Сервер] -> GAME_EVENT: {text}");
         List<ClientConnection> copy;
         lock (_clientsLock) copy = _clients.ToList();
 

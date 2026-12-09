@@ -26,6 +26,7 @@ public partial class GamePage : ContentPage
         HandCollection.ItemsSource = Hand;
 
         _client.MessageReceived += OnMessage;
+        _client.Disconnected += OnDisconnected;
     }
 
     private void OnMessage(GameMessage msg)
@@ -40,7 +41,7 @@ public partial class GamePage : ContentPage
                 case MessageType.PlayerList:
                     var players = msg.Get("players");
                     if (!string.IsNullOrWhiteSpace(players))
-                        EventLog.Text += $"👥 Игроки: {players}\n";
+                        EventLog.Text += $" Игроки: {players}\n";
                     break;
                 case MessageType.GameState:
                     ApplyGameState(msg);
@@ -49,10 +50,27 @@ public partial class GamePage : ContentPage
                     ShowWinner(msg.Get("winner"));
                     break;
                 case MessageType.Error:
-                    EventLog.Text += $"⚠ {msg.Get("message")}\n";
+                    EventLog.Text += $"! {msg.Get("message")}\n";
                     break;
             }
         });
+    }
+    
+    private void OnDisconnected(string reason)
+    {
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            EventLog.Text += $"!!! Соединение потеряно: {reason}\n";
+            DrawButton.IsVisible = false;
+            TurnLabel.Text = "Соединение потеряно";
+            TurnLabel.TextColor = Color.FromArgb("#FF4444");
+        });
+    }
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+        _client.MessageReceived -= OnMessage;
+        _client.Disconnected -= OnDisconnected;
     }
 
     private void ApplyGameState(GameMessage msg)
@@ -61,8 +79,7 @@ public partial class GamePage : ContentPage
         bool finished = msg.Get("finished") == "True";
         bool myTurn = !finished && current == _client.MyName;
 
-        // Убрали звездочки и поменяли цвет на желтый
-        TurnLabel.Text = finished ? "Игра окончена" : (myTurn ? "♦︎ ВАШ ХОД ♦︎" : $"Сейчас ход: {current}");
+        TurnLabel.Text = finished ? "Игра окончена" : (myTurn ? "♦ ВАШ ХОД ♦︎" : $"Сейчас ход: {current}");
         TurnLabel.TextColor = myTurn ? Color.FromArgb("#FFD700") : Color.FromArgb("#AAAAAA");
 
         Players.Clear();
@@ -81,8 +98,7 @@ public partial class GamePage : ContentPage
                 
                 if (pName == _client.MyName && elim) iAmEliminated = true;
 
-                // Крестик теперь просто серый текст (можно поменять на "X " или "[-]")
-                string prefix = elim ? "☠ " : (pName == current ? "▶ " : "   ");
+                string prefix = elim ? "X " : (pName == current ? "▶ " : "   ");
                 string suffix = pName == _client.MyName ? " (вы)" : "";
                 Players.Add($"{prefix} {pName}{suffix} — карт: {cards}");
             }
@@ -106,14 +122,13 @@ public partial class GamePage : ContentPage
                 int id = int.Parse(bits[0]);
                 string title = bits[1];
 
-                // Выбираем картинку в зависимости от названия карты
                 string imageSource = title switch
                 {
                     "Взрывной кот" => "cat_bomb.png",
                     "Обезвреживание" => "cat_defuse.png",
                     "Атака" => "cat_attack.png",
-                    "Пропуск" => "cat_next.png", // или другая картинка, если есть
-                    _ => "cat_base.png" // Картинка по умолчанию
+                    "Пропуск" => "cat_next.png",
+                    _ => "cat_base.png"
                 };
 
                 Hand.Add(new CardItem { Id = id, Title = title, ImageSource = imageSource });

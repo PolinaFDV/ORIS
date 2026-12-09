@@ -9,7 +9,6 @@
     <ScrollView>
         <VerticalStackLayout Spacing="0">
             
-            <!-- Верхний блок с картинкой без закруглений -->
             <Border StrokeShape="Rectangle" 
                     StrokeThickness="0" 
                     HeightRequest="380" 
@@ -18,7 +17,6 @@
                 <Image Source="main_bg.jpg" Aspect="AspectFill" />
             </Border>
 
-            <!-- Нижний блок с формой (цвет фона такой же) -->
             <VerticalStackLayout Padding="40, 30, 40, 40" Spacing="15" BackgroundColor="#121212">
                 
                 <Label Text="Взрывные котята" 

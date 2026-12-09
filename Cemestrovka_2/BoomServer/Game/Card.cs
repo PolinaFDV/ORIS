@@ -1,16 +1,11 @@
 ﻿namespace BoomServer.Game;
 
-/// <summary>
-/// Одна карта.
-/// </summary>
 public sealed class Card
 {
-    /// <summary>Уникальный id карты в пределах партии.</summary>
     public int Id { get; }
 
     public CardType Type { get; }
 
-    /// <summary>Читаемое название — для отображения на клиенте.</summary>
     public string Title => Type switch
     {
         CardType.Bomb => "Взрывной кот",

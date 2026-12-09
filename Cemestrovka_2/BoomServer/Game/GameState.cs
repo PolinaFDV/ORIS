@@ -13,6 +13,7 @@ public sealed class GameState
     private int _nextCardId = 1;
     private int _currentPlayerIndex;
     private readonly Random _random = new();
+    private int _extraTurns;
 
     public bool IsStarted { get; private set; }
     public bool IsFinished { get; private set; }
@@ -80,7 +81,7 @@ public sealed class GameState
                 }
             }
 
-            _currentPlayerIndex = 0;
+            _extraTurns = 0;  
             return true;
         }
     }
@@ -128,14 +129,15 @@ public sealed class GameState
             switch (card.Type)
             {
                 case CardType.Skip:
-                    // Следующий игрок пропускает — просто сдвигаем дважды.
-                    MoveToNextAlivePlayer();
-                    MoveToNextAlivePlayer();
+                    _extraTurns = 0;   // Skip сбрасывает доп. ходы
+                    MoveToNextAlivePlayer();   // к следующему
+                    MoveToNextAlivePlayer();   // через одного (пропуск)
                     logMessage += ". Следующий игрок пропускает ход";
                     return true;
 
                 case CardType.Attack:
-                    MoveToNextAlivePlayer();
+                    _extraTurns = 0; 
+                    MoveToNextAlivePlayer();   // переходим к жертве
                 {
                     var victim = _players[_currentPlayerIndex];
                     var taken = DrawFromDeckInternal();
@@ -157,22 +159,25 @@ public sealed class GameState
                             _discard.Add(taken);
                             logMessage += $". {victim.Name} выбывает!";
                             CheckWin(logMessage);
-                            if (IsFinished) return true;
+                            _extraTurns = 0;
+                            if (IsFinished) return true;  
                         }
+                        if (!victim.IsEliminated)  
+                            _extraTurns = 1;
                     }
                     else
                     {
                         victim.Hand.Add(taken);
                     }
+                    _extraTurns = 1;
                 }
-                    MoveToNextAlivePlayer();
-                    return true;
+                    return true; 
 
                 case CardType.Nope:
                 case CardType.SeeTheFuture:
                 case CardType.Shuffle:
                 default:
-                    MoveToNextAlivePlayer();
+                    EndTurn();
                     return true;
             }
         }
@@ -204,7 +209,7 @@ public sealed class GameState
                     _discard.Add(defuse);// Bomb уходит в нижнюю половину колоды, чтобы не выпасть сразу снова.
                     _deck.Insert(_random.Next(0, _deck.Count), card);
                     logMessage += ". Сработал Defuse, бомба вернулась в колоду";
-                    MoveToNextAlivePlayer();
+                    EndTurn();
                     return true;
                 }
                 else
@@ -213,13 +218,17 @@ public sealed class GameState
                     logMessage += $". {player.Name} выбывает!";
                     _discard.Add(card);
                     CheckWin(logMessage);
-                    if (!IsFinished) MoveToNextAlivePlayer();
+                    if (!IsFinished)
+                    {
+                        _extraTurns = 0;
+                        EndTurn();
+                    }
                     return true;
                 }
             }
 
             player.Hand.Add(card);
-            MoveToNextAlivePlayer();
+            EndTurn();
             return true;
         }
     }
@@ -299,6 +308,19 @@ public sealed class GameState
             _currentPlayerIndex = (_currentPlayerIndex + 1) % _players.Count;
         }
         while (_players[_currentPlayerIndex].IsEliminated);
+    }
+    /// <summary>
+    /// Завершить текущий ход: если есть дополнительные ходы (от Attack) — потратить один,
+    /// иначе — перейти к следующему живому игроку.
+    /// </summary>
+    private void EndTurn()
+    {
+        if (_extraTurns > 0)
+        {
+            _extraTurns--;
+            return;   // ход остаётся у текущего игрока
+        }
+        MoveToNextAlivePlayer();
     }
 
     private void CheckWin(string log)

@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:BoomClientMAUI"
     Shell.FlyoutBehavior="Disabled"
-    Shell.NavBarIsVisible="False"> <!-- ВОТ ЭТА СТРОКА УБИРАЕТ ПАНЕЛЬ -->
+    Shell.NavBarIsVisible="False">
 
     <ShellContent
         ContentTemplate="{DataTemplate local:MainPage}"
