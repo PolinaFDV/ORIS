@@ -44,7 +44,6 @@
                                     <TapGestureRecognizer Tapped="OnCardTapped" />
                                 </Border.GestureRecognizers>
                                 <Grid ColumnDefinitions="40, *">
-                                    <!-- Здесь привязка к картинке из CardItem -->
                                     <Image Source="{Binding ImageSource}" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" />
                                     <Label Grid.Column="1" Text="{Binding Title}" TextColor="White" FontAttributes="Bold" FontSize="16" VerticalOptions="Center" Margin="10, 0, 0,0"/>
                                 </Grid>
@@ -57,7 +56,6 @@
 
         <!-- Кнопка и баннеры -->
         <Grid Grid.Row="2" Grid.ColumnSpan="2">
-            <!-- Поменяли цвет на более приятный оранжевый -->
             <Button x:Name="DrawButton" Text="ВЗЯТЬ КАРТУ" BackgroundColor="#E67E22" TextColor="White" 
                     FontAttributes="Bold" FontSize="18" HeightRequest="50" CornerRadius="25" Clicked="OnDrawClicked" IsVisible="False"/>
             
@@ -65,7 +63,7 @@
                    BackgroundColor="#FFD700" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" 
                    IsVisible="False" HeightRequest="60"/>
                    
-            <Label x:Name="LoseBanner" Text="💣 ВЫ ПРОИГРАЛИ 💣" FontSize="24" FontAttributes="Bold" TextColor="White" 
+            <Label x:Name="LoseBanner" Text=" ВЫ ПРОИГРАЛИ " FontSize="24" FontAttributes="Bold" TextColor="White" 
                    BackgroundColor="#555555" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" 
                    IsVisible="False" HeightRequest="60"/>
         </Grid>

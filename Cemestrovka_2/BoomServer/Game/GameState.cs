@@ -1,8 +1,7 @@
 ﻿namespace BoomServer.Game;
 
 /// <summary>
-/// Состояние одной партии. Не знает про сеть — только правила.
-/// Все публичные методы потокобезопасны через lock.
+/// Состояние одной партии
 /// </summary>
 public sealed class GameState
 {
@@ -24,7 +23,6 @@ public sealed class GameState
         get { lock (_lock) return _players.ToList(); }
     }
 
-    /// <summary>Добавить игрока перед стартом.</summary>
     public bool TryAddPlayer(string name, string mail)
     {
         lock (_lock)
@@ -38,8 +36,6 @@ public sealed class GameState
         }
     }
 
-    /// <summary>Запустить партию. Нужно ровно 4 игрока.</summary>
-    /// <summary>Запустить партию. Нужно ровно 4 игрока.</summary>
     public bool TryStart()
     {
         lock (_lock)
@@ -49,10 +45,8 @@ public sealed class GameState
 
             IsStarted = true;
 
-            // 1. Собираем колоду (пока не перемешивая).
             BuildDeck();
 
-            // 2. Гарантированно выдаём каждому по 1 Defuse (прямо из свежей колоды).
             foreach (var player in _players)
             {
                 var defuse = _deck.First(c => c.Type == CardType.Defuse);
@@ -60,11 +54,8 @@ public sealed class GameState
                 player.Hand.Add(defuse);
             }
 
-            // 3. Перемешиваем оставшуюся колоду.
             ShuffleDeckInternal();
 
-            // 4. Раздаём по 4 карты каждому из перемешанной колоды.
-//    Только Bomb не раздаём — Defuse уже выдан ранее и остаётся в руке.
             for (int i = 0; i < 4; i++)
             {
                 foreach (var player in _players)
@@ -74,7 +65,7 @@ public sealed class GameState
                     {
                         card = DrawFromDeckInternal();
                         if (card.Type == CardType.Bomb)
-                            _deck.Add(card); // Bomb возвращаем в колоду
+                            _deck.Add(card); 
                     }
                     while (card.Type == CardType.Bomb);
                     player.Hand.Add(card);
@@ -86,7 +77,6 @@ public sealed class GameState
         }
     }
 
-    /// <summary>Чей сейчас ход.</summary>
     public string? CurrentPlayerName
     {
         get
@@ -99,9 +89,6 @@ public sealed class GameState
         }
     }
 
-    /// <summary>
-    /// Сыграть карту. Возвращает true, если ход принят.
-    /// </summary>
     public bool PlayCard(string playerName, int cardId, out string logMessage)
     {
         logMessage = "";
@@ -115,10 +102,8 @@ public sealed class GameState
             var card = player.Hand.FirstOrDefault(c => c.Id == cardId);
             if (card is null) { logMessage = "Карты нет в руке"; return false; }
 
-            // Defuse играть нельзя просто так — только как реакцию на бомбу (пока упрощённо: нельзя).
             if (card.Type == CardType.Defuse) { logMessage = "Defuse играется только в ответ на бомбу"; return false; }
 
-            // Bomb из руки сыграть нельзя — она только в колоде.
             if (card.Type == CardType.Bomb) { logMessage = "Бомбу нельзя сыграть"; return false; }
 
             player.Hand.Remove(card);
@@ -129,15 +114,15 @@ public sealed class GameState
             switch (card.Type)
             {
                 case CardType.Skip:
-                    _extraTurns = 0;   // Skip сбрасывает доп. ходы
-                    MoveToNextAlivePlayer();   // к следующему
-                    MoveToNextAlivePlayer();   // через одного (пропуск)
+                    _extraTurns = 0; 
+                    MoveToNextAlivePlayer(); 
+                    MoveToNextAlivePlayer();
                     logMessage += ". Следующий игрок пропускает ход";
                     return true;
 
                 case CardType.Attack:
                     _extraTurns = 0; 
-                    MoveToNextAlivePlayer();   // переходим к жертве
+                    MoveToNextAlivePlayer(); 
                 {
                     var victim = _players[_currentPlayerIndex];
                     var taken = DrawFromDeckInternal();
@@ -172,10 +157,22 @@ public sealed class GameState
                     _extraTurns = 1;
                 }
                     return true; 
-
-                case CardType.Nope:
+                
                 case CardType.SeeTheFuture:
+                    if (_deck.Count > 0)
+                        logMessage += $". Верхняя карта колоды: {_deck[0].Title}";
+                    else
+                        logMessage += ". Колода пуста";
+                    EndTurn();
+                    return true;
+
                 case CardType.Shuffle:
+                    ShuffleDeckInternal();
+                    logMessage += ". Колода перемешана";
+                    EndTurn();
+                    return true;
+                
+                case CardType.Nope:
                 default:
                     EndTurn();
                     return true;
@@ -183,9 +180,6 @@ public sealed class GameState
         }
     }
 
-    /// <summary>
-    /// Взять карту из колоды.
-    /// </summary>
     public bool DrawCard(string playerName, out string logMessage)
     {
         logMessage = "";
@@ -201,12 +195,11 @@ public sealed class GameState
 
             if (card.Type == CardType.Bomb)
             {
-                // Если есть Defuse — тратит его и бомба уходит обратно в колоду.
                 var defuse = player.Hand.FirstOrDefault(c => c.Type == CardType.Defuse);
                 if (defuse is not null)
                 {
                     player.Hand.Remove(defuse);
-                    _discard.Add(defuse);// Bomb уходит в нижнюю половину колоды, чтобы не выпасть сразу снова.
+                    _discard.Add(defuse);
                     _deck.Insert(_random.Next(0, _deck.Count), card);
                     logMessage += ". Сработал Defuse, бомба вернулась в колоду";
                     EndTurn();
@@ -233,9 +226,6 @@ public sealed class GameState
         }
     }
 
-    /// <summary>
-    /// Сериализуемое состояние для отправки клиентам.
-    /// </summary>
     public Dictionary<string, string> ToDto()
     {
         lock (_lock)
@@ -247,7 +237,6 @@ public sealed class GameState
             dto["current"] = CurrentPlayerName ?? "";
             dto["deckCount"] = _deck.Count.ToString();
 
-            // Игроки: name1:handCount1:eliminated1;name2:...
             dto["players"] = string.Join(";", _players.Select(p =>
                 $"{p.Name}:{p.Hand.Count}:{(p.IsEliminated ? "1" : "0")}"));
 
@@ -255,7 +244,6 @@ public sealed class GameState
         }
     }
 
-    // --- Внутренние методы ---
 
     private void BuildDeck()
     {
@@ -290,7 +278,6 @@ public sealed class GameState
     {
         if (_deck.Count == 0)
         {
-            // Если колода кончилась — замешиваем сброс.
             _deck.AddRange(_discard);
             _discard.Clear();
             ShuffleDeckInternal();
@@ -309,16 +296,13 @@ public sealed class GameState
         }
         while (_players[_currentPlayerIndex].IsEliminated);
     }
-    /// <summary>
-    /// Завершить текущий ход: если есть дополнительные ходы (от Attack) — потратить один,
-    /// иначе — перейти к следующему живому игроку.
-    /// </summary>
+    
     private void EndTurn()
     {
         if (_extraTurns > 0)
         {
             _extraTurns--;
-            return;   // ход остаётся у текущего игрока
+            return;
         }
         MoveToNextAlivePlayer();
     }
@@ -332,10 +316,7 @@ public sealed class GameState
             WinnerName = alive[0].Name;
         }
     }
-    /// <summary>
-    /// Карты конкретного игрока (для отправки только ему).
-    /// Формат: "id1:title1;id2:title2".
-    /// </summary>
+    
     public string GetMyCards(string playerName)
     {
         lock (_lock)

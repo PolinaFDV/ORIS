@@ -30,13 +30,11 @@ public sealed class GameClient : IDisposable
         MyName = name;
         MyMail = mail;
 
-        // Отправляем JOIN по нашему протоколу
         var join = new GameMessage(MessageType.Join);
         join.Set("name", name);
         join.Set("mail", mail);
         await SendAsync(join);
 
-        // Фоновое чтение (не блокирует UI)
         _ = ReceiveLoopAsync();
     }
 

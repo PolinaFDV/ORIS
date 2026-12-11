@@ -32,7 +32,6 @@ public partial class MainPage : ContentPage
             _client = new GameClient();
             await _client.ConnectAsync("127.0.0.1", 8888, name, mail);
 
-            // Переход на игровую страницу. Передаём туда уже подключённый клиент.
             await Navigation.PushAsync(new GamePage(_client, name, mail));
         }
         catch (Exception ex)

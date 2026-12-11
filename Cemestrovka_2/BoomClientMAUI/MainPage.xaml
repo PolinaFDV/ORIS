@@ -31,8 +31,8 @@
                        TextColor="#888888" 
                        HorizontalOptions="Center" 
                        Margin="0,0,0,20"/>
-
-                <!-- Поля ввода -->
+                
+                
                 <Border Stroke="#333333" StrokeThickness="1" StrokeShape="RoundRectangle 10" BackgroundColor="#1E1E1E" Padding="5,0">
                     <Entry x:Name="NameEntry" 
                            Placeholder="Ваш ник" 

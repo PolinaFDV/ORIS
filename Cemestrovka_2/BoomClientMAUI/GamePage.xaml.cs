@@ -79,7 +79,7 @@ public partial class GamePage : ContentPage
         bool finished = msg.Get("finished") == "True";
         bool myTurn = !finished && current == _client.MyName;
 
-        TurnLabel.Text = finished ? "Игра окончена" : (myTurn ? "♦ ВАШ ХОД ♦︎" : $"Сейчас ход: {current}");
+        TurnLabel.Text = finished ? "Игра окончена" : (myTurn ? "-- ВАШ ХОД --" : $"Сейчас ход: {current}");
         TurnLabel.TextColor = myTurn ? Color.FromArgb("#FFD700") : Color.FromArgb("#AAAAAA");
 
         Players.Clear();
@@ -109,6 +109,7 @@ public partial class GamePage : ContentPage
             LoseBanner.IsVisible = true;
             DrawButton.IsVisible = false;
             Hand.Clear();
+            AnimateLose();
         }
 
         Hand.Clear();
@@ -164,7 +165,6 @@ public partial class GamePage : ContentPage
 
     private void ShowWinner(string winner)
     {
-        // Убрали кубки и сделали текст
         WinBanner.Text = $"ПОБЕДА: {winner}";
         WinBanner.IsVisible = true;
         LoseBanner.IsVisible = false;
@@ -172,6 +172,23 @@ public partial class GamePage : ContentPage
         
         var animation = new Animation(v => WinBanner.Scale = v, 1, 1.05);
         animation.Commit(WinBanner, "Pulse", 16, 1000, Easing.Linear, (v, c) => WinBanner.Scale = 1, () => true);
+    }
+    
+    private void AnimateLose()
+    {
+        var animation = new Animation(
+            v => LoseBanner.TranslationX = v,
+            0, 0);   
+
+        animation.Add(0.0, 0.15, new Animation(v => LoseBanner.TranslationX = v, 0, -10));
+        animation.Add(0.15, 0.30, new Animation(v => LoseBanner.TranslationX = v, -10, 10));
+        animation.Add(0.30, 0.45, new Animation(v => LoseBanner.TranslationX = v, 10, -8));
+        animation.Add(0.45, 0.60, new Animation(v => LoseBanner.TranslationX = v, -8, 8));
+        animation.Add(0.60, 0.75, new Animation(v => LoseBanner.TranslationX = v, 8, -5));
+        animation.Add(0.75, 0.90, new Animation(v => LoseBanner.TranslationX = v, -5, 5));
+        animation.Add(0.90, 1.00, new Animation(v => LoseBanner.TranslationX = v, 5, 0));
+
+        animation.Commit(LoseBanner, "Shake", 16, 800, Easing.Linear, (v, c) => LoseBanner.TranslationX = 0);
     }
 }
 

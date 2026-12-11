@@ -42,7 +42,6 @@ public sealed class Server
         }
     }
 
-    /// <summary>Вызывается из ClientConnection, когда пришёл JOIN.</summary>
     public async Task OnPlayerJoinedAsync(ClientConnection conn)
     {
         bool added = _game.TryAddPlayer(conn.PlayerName ?? "?", conn.PlayerMail ?? "");
@@ -56,7 +55,6 @@ public sealed class Server
 
         await BroadcastPlayerListAsync();
 
-        // Если набралось 4 — стартуем.
         if (_game.Players.Count == 4 && !_game.IsStarted)
         {
             if (_game.TryStart())
@@ -68,7 +66,6 @@ public sealed class Server
         }
     }
 
-    /// <summary>Пришло PLAY_CARD.</summary>
     public async Task OnPlayCardAsync(ClientConnection conn, int cardId)
     {
         if (_game.PlayCard(conn.PlayerName ?? "", cardId, out var log))
@@ -83,7 +80,6 @@ public sealed class Server
         }
     }
 
-    /// <summary>Пришло DRAW_CARD.</summary>
     public async Task OnDrawCardAsync(ClientConnection conn)
     {
         if (_game.DrawCard(conn.PlayerName ?? "", out var log))
@@ -98,7 +94,6 @@ public sealed class Server
         }
     }
 
-    // --- Рассылки ---
 
     public async Task BroadcastPlayerListAsync()
     {
@@ -143,7 +138,6 @@ public sealed class Server
             var msg = new GameMessage(MessageType.GameState);
             foreach (var kv in dto) msg.Set(kv.Key, kv.Value);
 
-            // КЛЮЧЕВОЕ: каждому клиенту — его собственные карты.
             msg.Set("myCards", _game.GetMyCards(client.PlayerName ?? ""));
 
             try { await client.SendAsync(msg); } catch { }
