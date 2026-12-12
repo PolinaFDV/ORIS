@@ -171,7 +171,8 @@ public partial class GamePage : ContentPage
         DrawButton.IsVisible = false;
         
         var animation = new Animation(v => WinBanner.Scale = v, 1, 1.05);
-        animation.Commit(WinBanner, "Pulse", 16, 1000, Easing.Linear, (v, c) => WinBanner.Scale = 1, () => true);
+        animation.Commit(WinBanner, "Pulse", 16, 1000, Easing.Linear, (v, c) 
+            => WinBanner.Scale = 1, () => true);
     }
     
     private void AnimateLose()

@@ -148,7 +148,7 @@ public sealed class Server
     {
         if (_game.IsFinished && _game.WinnerName is not null)
         {
-            Console.WriteLine($"[Сервер] ★★★ ПОБЕДИТЕЛЬ: {_game.WinnerName} ★★★");
+            Console.WriteLine($"[Сервер] !!! ПОБЕДИТЕЛЬ: {_game.WinnerName} !!!");
             List<ClientConnection> copy;
             lock (_clientsLock) copy = _clients.ToList();
 
