@@ -12,6 +12,7 @@ public sealed class ClientConnection
 
     public string? PlayerName { get; private set; }
     public string? PlayerMail { get; private set; }
+    public bool IsJoined { get; set; }
 
     public ClientConnection(TcpClient tcpClient, Server server)
     {
@@ -42,6 +43,7 @@ public sealed class ClientConnection
             Console.WriteLine($"[Сервер] <- JOIN от {PlayerName} (mail: {PlayerMail})");
 
             await _server.OnPlayerJoinedAsync(this);
+            if (!IsJoined) return;
 
             while (true)
             {

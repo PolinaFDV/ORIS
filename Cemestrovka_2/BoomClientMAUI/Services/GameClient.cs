@@ -34,8 +34,21 @@ public sealed class GameClient : IDisposable
         join.Set("name", name);
         join.Set("mail", mail);
         await SendAsync(join);
+        
+        var firstLine = await _reader.ReadLineAsync();
+        if (firstLine is null)
+            throw new InvalidOperationException("Сервер закрыл соединение");
+
+        var firstMsg = GameProtocol.Deserialize(firstLine);
+        if (firstMsg is null)
+            throw new InvalidOperationException("Не удалось разобрать ответ сервера");
+
+        if (firstMsg.Type == MessageType.Error)
+            throw new InvalidOperationException(firstMsg.Get("message"));
 
         _ = ReceiveLoopAsync();
+        
+        MessageReceived?.Invoke(firstMsg);
     }
 
     public async Task SendAsync(GameMessage msg)

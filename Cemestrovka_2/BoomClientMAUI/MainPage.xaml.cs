@@ -37,6 +37,7 @@ public partial class MainPage : ContentPage
         catch (Exception ex)
         {
             StatusLabel.Text = $"Ошибка: {ex.Message}";
+            // Console.WriteLine("Такой пользователь уже есть");
             _client?.Dispose();
             _client = null;
             ConnectButton.IsEnabled = true;
