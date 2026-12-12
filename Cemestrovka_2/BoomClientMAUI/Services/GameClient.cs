@@ -100,4 +100,5 @@ public sealed class GameClient : IDisposable
         _writer = null;
         _tcp = null;
     }
+    
 }
