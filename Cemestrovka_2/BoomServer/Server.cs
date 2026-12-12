@@ -32,7 +32,6 @@ public sealed class Server
                 Console.WriteLine($"[Сервер] Новое подключение: {tcpClient.Client.RemoteEndPoint}");
 
                 var connection = new ClientConnection(tcpClient, this);
-                lock (_clientsLock) _clients.Add(connection);
                 _ = Task.Run(() => connection.ProcessAsync());
             }
             catch (Exception ex)
@@ -44,12 +43,29 @@ public sealed class Server
 
     public async Task OnPlayerJoinedAsync(ClientConnection conn)
     {
+        bool nameTaken;
+        lock (_clientsLock)
+        {
+            nameTaken = _clients.Any(player => player.PlayerName == conn.PlayerName || player.PlayerMail == conn.PlayerMail);
+        }
+
+        if (nameTaken)
+        {
+            await conn.SendErrorAsync("Игрок с таким именем или почтой уже есть");
+            conn.Close();
+            conn.IsJoined = false;
+            return;
+        }
+        
         bool added = _game.TryAddPlayer(conn.PlayerName ?? "?", conn.PlayerMail ?? "");
         if (!added)
         {
             await conn.SendErrorAsync("Не удалось войти: лобби заполнено или игра уже идёт");
+            conn.Close();
             return;
         }
+        lock (_clientsLock) _clients.Add(conn);
+        conn.IsJoined =  true;
 
         Console.WriteLine($"[Сервер] Игрок {conn.PlayerName} добавлен в игру ({_game.Players.Count}/4)");
 

@@ -29,7 +29,7 @@ public sealed class GameState
         {
             if (IsStarted) return false;
             if (_players.Count >= 4) return false;
-            if (_players.Any(p => p.Name == name)) return false;
+            if (_players.Any(p => p.Name == name || p.Mail == mail)) return false;
 
             _players.Add(new Player(name, mail));
             return true;
@@ -191,7 +191,8 @@ public sealed class GameState
             if (player.Name != playerName) { logMessage = "Не ваш ход"; return false; }
 
             var card = DrawFromDeckInternal();
-            logMessage = $"{player.Name} берёт карту ({card.Title})";
+            logMessage = $"{player.Name} берёт карту";
+            // logMessage = $"{player.Name} берёт карту ({card.Title})";
 
             if (card.Type == CardType.Bomb)
             {
@@ -201,14 +202,14 @@ public sealed class GameState
                     player.Hand.Remove(defuse);
                     _discard.Add(defuse);
                     _deck.Insert(_random.Next(0, _deck.Count), card);
-                    logMessage += ". Сработал Defuse, бомба вернулась в колоду";
+                    logMessage += $" - бомба. Сработал Defuse, бомба вернулась в колоду";
                     EndTurn();
                     return true;
                 }
                 else
                 {
                     player.IsEliminated = true;
-                    logMessage += $". {player.Name} выбывает!";
+                    logMessage += $" - бомба. {player.Name} выбывает!";
                     _discard.Add(card);
                     CheckWin(logMessage);
                     if (!IsFinished)
