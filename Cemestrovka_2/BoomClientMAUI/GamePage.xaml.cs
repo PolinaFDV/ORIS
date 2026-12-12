@@ -51,6 +51,7 @@ public partial class GamePage : ContentPage
                     break;
                 case MessageType.Error:
                     EventLog.Text += $"! {msg.Get("message")}\n";
+                    DrawButton.IsEnabled = true;
                     break;
             }
         });
@@ -143,6 +144,7 @@ public partial class GamePage : ContentPage
             var w = msg.Get("winner");
             if (!string.IsNullOrEmpty(w)) ShowWinner(w);
         }
+        DrawButton.IsEnabled = myTurn && !iAmEliminated;
     }
 
     private async void OnCardTapped(object sender, TappedEventArgs e)
@@ -160,7 +162,6 @@ public partial class GamePage : ContentPage
     {
         DrawButton.IsEnabled = false;
         await _client.DrawCardAsync();
-        DrawButton.IsEnabled = true;
     }
 
     private void ShowWinner(string winner)

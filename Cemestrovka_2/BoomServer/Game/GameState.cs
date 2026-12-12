@@ -56,7 +56,7 @@ public sealed class GameState
 
             ShuffleDeckInternal();
 
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < 7; i++)
             {
                 foreach (var player in _players)
                 {
@@ -121,60 +121,26 @@ public sealed class GameState
                     return true;
 
                 case CardType.Attack:
-                    _extraTurns = 0; 
-                    MoveToNextAlivePlayer(); 
-                {
-                    var victim = _players[_currentPlayerIndex];
-                    var taken = DrawFromDeckInternal();
-                    logMessage += $". {victim.Name} получает карту";
-
-                    if (taken.Type == CardType.Bomb)
-                    {
-                        var defuse = victim.Hand.FirstOrDefault(c => c.Type == CardType.Defuse);
-                        if (defuse is not null)
-                        {
-                            victim.Hand.Remove(defuse);
-                            _discard.Add(defuse);
-                            _deck.Insert(_random.Next(0, _deck.Count), taken);
-                            logMessage += ". Defuse спас, бомба вернулась в колоду";
-                        }
-                        else
-                        {
-                            victim.IsEliminated = true;
-                            _discard.Add(taken);
-                            logMessage += $". {victim.Name} выбывает!";
-                            CheckWin(logMessage);
-                            _extraTurns = 0;
-                            if (IsFinished) return true;  
-                        }
-                        if (!victim.IsEliminated)  
-                            _extraTurns = 1;
-                    }
-                    else
-                    {
-                        victim.Hand.Add(taken);
-                    }
+                    _extraTurns = 0;
+                    MoveToNextAlivePlayer();
                     _extraTurns = 1;
-                }
-                    return true; 
+                    logMessage += $". {_players[_currentPlayerIndex].Name} получает дополнительный ход";
+                    return true;
                 
                 case CardType.SeeTheFuture:
                     if (_deck.Count > 0)
                         logMessage += $". Верхняя карта колоды: {_deck[0].Title}";
                     else
                         logMessage += ". Колода пуста";
-                    EndTurn();
                     return true;
 
                 case CardType.Shuffle:
                     ShuffleDeckInternal();
                     logMessage += ". Колода перемешана";
-                    EndTurn();
                     return true;
                 
                 case CardType.Nope:
                 default:
-                    EndTurn();
                     return true;
             }
         }
@@ -257,13 +223,13 @@ public sealed class GameState
                 _deck.Add(new Card(_nextCardId++, type));
         }
 
-        Add(CardType.Bomb, 4);
+        Add(CardType.Bomb, 3);
         Add(CardType.Defuse, 4);
-        Add(CardType.Skip, 6);
-        Add(CardType.Attack, 5);
-        Add(CardType.SeeTheFuture, 5);
-        Add(CardType.Shuffle, 5);
-        Add(CardType.Nope, 6);
+        Add(CardType.Skip, 8);
+        Add(CardType.Attack, 7);
+        Add(CardType.SeeTheFuture, 7);
+        Add(CardType.Shuffle, 7);
+        Add(CardType.Nope, 8);
     }
 
     private void ShuffleDeckInternal()
